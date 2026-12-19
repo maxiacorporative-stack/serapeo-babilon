@@ -16,161 +16,178 @@ from pyzbar.pyzbar import decode
 from monkey_backend_v3_2_3 import MonkeyBackendV3_2, Beatclock, TimeContractAureo
 
 # --- NÚCLEO ESTRUCTURAL Y CONFIGURACIÓN ---
-st.set_page_config(page_title="SERAPHIX-BEATCLOCK", page_icon="🏛️", layout="wide")
+st.set_page_config(page_title="BABILON // Biblioteca Digital Tokenizada", layout="wide")
 
-# --- ESTILO ESPARTANO FOSFORESCENTE • SQUIRCLES + TIPOGRAFÍA DUNE (BABILONCONCEPTOV1) ---
+# --- ESTILO SERAPHIX // BABYLON — ARENA MODERNO (SERAPEUM ARCHIVE) ---
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-    --spartan-bg: #030406;
-    --spartan-surface: #070B12;
-    --spartan-orange: #FF6A00;
-    --spartan-orange-bright: #FF8224;
-    --spartan-violet: #B537F2;
-    --spartan-green: #00FF88;
-    --spartan-blue: #00D9FF;
+    --sand-bg: #12100d;
+    --sand-panel: #191510;
+    --sand-input: #14110d;
+    --sand-border: #6e5628;
+    --sand-gold: #e3b857;
+    --sand-cream: #f3e6ca;
+    --sand-muted: #b6a27d;
+    --serapeum-teal: #22c1b3;
+    --serapeum-teal-bg: #0c2426;
 }
 
 [data-testid="stAppViewContainer"],
 [data-testid="stHeader"],
 [data-testid="stSidebar"],
 .stApp {
-    background-color: #030406 !important;
+    background-color: #12100d !important;
     background-image:
-        radial-gradient(circle at 18% 12%, rgba(181, 55, 242, 0.08), transparent 42%),
-        radial-gradient(circle at 82% 88%, rgba(0, 217, 255, 0.07), transparent 45%),
-        linear-gradient(rgba(0, 217, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(181, 55, 242, 0.03) 1px, transparent 1px) !important;
-    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px !important;
-    color: #FF6A00 !important;
+        radial-gradient(circle at 14% 10%, rgba(227, 184, 87, 0.08), transparent 40%),
+        radial-gradient(circle at 86% 88%, rgba(34, 193, 179, 0.06), transparent 42%),
+        linear-gradient(rgba(227, 184, 87, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(227, 184, 87, 0.03) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px !important;
+    color: #f3e6ca !important;
 }
 
-/* Traje tipográfico del dato: Michroma (aire Dune/arquitectura futurista) + Space Grotesk */
+[data-testid="stSidebar"] {
+    background-color: #15120e !important;
+    border-right: 1px solid #5e4921 !important;
+}
+
 html, body, [class*="st-"], p, label, span, div, li, caption, small {
     font-family: 'Space Grotesk', sans-serif !important;
-    color: #FF6A00 !important;
+    color: #ecdcb9 !important;
 }
 
 h1, h2, h3, h4, h5, h6, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
-    font-family: 'Michroma', sans-serif !important;
-    color: #FF8224 !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-weight: 700 !important;
+    color: #f3c969 !important;
     text-transform: uppercase;
-    letter-spacing: 0.11em;
-    border-left: 4px solid #00FF88;
-    border-radius: 12px 4px 4px 12px;
-    padding-left: 14px;
-    text-shadow: 0 0 10px rgba(255, 106, 0, 0.35);
+    letter-spacing: 0.08em;
+    border-left: 3px solid #22c1b3;
+    border-radius: 6px 2px 2px 6px;
+    padding-left: 12px;
 }
 
-/* Pestañas en estilo squircle espartano */
+/* Pestañas modernas con acento dorado y turquesa */
 [data-baseweb="tab-list"] {
-    gap: 8px !important;
-    border-bottom: 2.5px solid #B537F2 !important;
-    background-color: #06090F !important;
-    padding: 8px 10px 6px 10px !important;
-    border-radius: 18px !important;
+    gap: 6px !important;
+    border-bottom: 1.5px solid #6e5628 !important;
+    background-color: #17130f !important;
+    padding: 6px 8px !important;
+    border-radius: 10px !important;
 }
 
 [data-baseweb="tab"] {
-    background-color: #090E17 !important;
-    color: #00D9FF !important;
-    border: 2px solid #00D9FF !important;
-    border-radius: 16px !important;
-    font-family: 'Michroma', sans-serif !important;
+    background-color: #1d1812 !important;
+    color: #c9b286 !important;
+    border: 1px solid #4c3b1c !important;
+    border-radius: 8px !important;
+    font-family: 'JetBrains Mono', monospace !important;
     font-size: 0.72rem !important;
-    letter-spacing: 0.06em;
-    padding: 8px 14px !important;
-    transition: all 0.16s ease-in-out;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 8px 13px !important;
+    transition: all 0.15s ease-in-out;
 }
 
 [data-baseweb="tab"]:hover {
-    border-color: #00FF88 !important;
-    color: #00FF88 !important;
-    box-shadow: 0 0 12px rgba(0, 255, 136, 0.35);
+    border-color: #e3b857 !important;
+    color: #f7df9f !important;
 }
 
 [aria-selected="true"][data-baseweb="tab"] {
-    background-color: #13091F !important;
-    color: #FF8224 !important;
-    border-color: #FF6A00 !important;
-    border-top: 3.5px solid #00FF88 !important;
-    border-radius: 18px !important;
-    box-shadow: 0 0 16px rgba(255, 106, 0, 0.45), inset 0 0 10px rgba(181, 55, 242, 0.35) !important;
+    background: linear-gradient(180deg, #2b2215 0%, #1d170f 100%) !important;
+    color: #f6d584 !important;
+    border: 1px solid #e3b857 !important;
+    border-top: 2.5px solid #22c1b3 !important;
+    box-shadow: 0 0 12px rgba(227, 184, 87, 0.22) !important;
 }
 
-/* Contenedores, formularios y tablas en squircles gruesos */
+/* Contenedores, formularios y tablas */
 [data-testid="stForm"], [data-testid="stExpander"], .stDataFrame, [data-testid="stFileUploaderDropzone"] {
-    background-color: #070B12 !important;
-    border: 2.5px solid #00D9FF !important;
-    border-left: 5px solid #B537F2 !important;
-    border-radius: 24px !important;
-    padding: 8px !important;
-    box-shadow: 0 0 14px rgba(0, 217, 255, 0.18), inset 0 0 10px rgba(181, 55, 242, 0.08);
+    background-color: #191510 !important;
+    border: 1px solid #5e4921 !important;
+    border-left: 3px solid #e3b857 !important;
+    border-radius: 12px !important;
+    padding: 10px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
-/* Entradas, selectores y áreas de texto en squircles */
+/* Entradas, selectores y áreas de texto */
 input, textarea, [data-baseweb="select"] > div, [data-baseweb="input"] > div {
-    background-color: #05080E !important;
-    color: #FF8224 !important;
-    border: 2px solid #B537F2 !important;
-    border-radius: 16px !important;
-    font-family: 'Space Grotesk', sans-serif !important;
-    font-weight: 600;
+    background-color: #13100c !important;
+    color: #f4e8ce !important;
+    border: 1px solid #5e4921 !important;
+    border-radius: 8px !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.84rem !important;
+    font-weight: 500;
 }
 
 input:focus, textarea:focus {
-    border-color: #00FF88 !important;
-    box-shadow: 0 0 12px rgba(0, 255, 136, 0.45) !important;
+    border-color: #e3b857 !important;
+    box-shadow: 0 0 0 1px rgba(227, 184, 87, 0.35) !important;
 }
 
-/* Botones squircle espartanos */
+/* Botones principales dorados tipo Serapeum moderno */
 button, .stButton > button, .stDownloadButton > button, [data-testid="stBaseButton-formSubmit"] > button {
-    background-color: #080D15 !important;
-    color: #00FF88 !important;
-    border: 2.5px solid #00FF88 !important;
-    border-radius: 18px !important;
-    font-family: 'Michroma', sans-serif !important;
-    font-size: 0.72rem !important;
-    letter-spacing: 0.07em;
+    background: linear-gradient(135deg, #e7be62 0%, #c89636 100%) !important;
+    color: #17120b !important;
+    border: 1px solid #f2cf7c !important;
+    border-radius: 8px !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     padding: 8px 16px !important;
-    box-shadow: 0 0 10px rgba(0, 255, 136, 0.28);
-    transition: all 0.16s ease-in-out;
+    box-shadow: 0 3px 12px rgba(200, 150, 54, 0.25);
+    transition: all 0.15s ease-in-out;
+}
+
+button *, .stButton > button *, .stDownloadButton > button *, [data-testid="stBaseButton-formSubmit"] > button * {
+    color: #17120b !important;
 }
 
 button:hover, .stButton > button:hover, .stDownloadButton > button:hover, [data-testid="stBaseButton-formSubmit"] > button:hover {
-    background-color: #170A24 !important;
-    color: #FF8224 !important;
-    border-color: #FF6A00 !important;
-    border-radius: 20px !important;
-    box-shadow: 0 0 16px rgba(255, 106, 0, 0.55), 0 0 10px rgba(181, 55, 242, 0.45);
+    background: linear-gradient(135deg, #22c1b3 0%, #168f84 100%) !important;
+    color: #071414 !important;
+    border-color: #6cebe0 !important;
+    box-shadow: 0 4px 16px rgba(34, 193, 179, 0.32);
 }
 
-/* Alertas squircle */
+button:hover *, .stButton > button:hover *, .stDownloadButton > button:hover *, [data-testid="stBaseButton-formSubmit"] > button:hover * {
+    color: #071414 !important;
+}
+
+/* Alertas con contraste turquesa-arena */
 [data-testid="stAlert"] {
-    background-color: #070B13 !important;
-    border-radius: 20px !important;
-    border-width: 2px 2px 2px 5px !important;
-    border-color: #00D9FF !important;
-    border-left-color: #00FF88 !important;
+    background-color: #0c2426 !important;
+    color: #c8f7f2 !important;
+    border-radius: 10px !important;
+    border: 1px solid #1f6b64 !important;
+    border-left: 4px solid #22c1b3 !important;
+}
+
+[data-testid="stAlert"] * {
+    color: #c8f7f2 !important;
 }
 
 code, pre, [data-testid="stCodeBlock"] {
-    font-family: 'Michroma', monospace !important;
-    color: #00FF88 !important;
-    background-color: #05080F !important;
-    border: 2px solid #B537F2 !important;
-    border-radius: 16px !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    color: #6cebe0 !important;
+    background-color: #11191a !important;
+    border: 1px solid #275a56 !important;
+    border-radius: 8px !important;
 }
 
 hr {
     border: none !important;
-    height: 3px !important;
+    height: 1.5px !important;
     border-radius: 999px !important;
-    background: linear-gradient(90deg, #00FF88, #00D9FF, #B537F2, #FF6A00) !important;
-    box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+    background: linear-gradient(90deg, #5e4921, #e3b857, #22c1b3, #5e4921) !important;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -324,7 +341,7 @@ with tabs[0]:
         with c2:
             cur_fecha_nac = st.date_input(
                 "Fecha de Nacimiento:",
-                min_value=date(1970, 1, 1),
+                min_value=date(1927, 1, 1),
                 max_value=date.today()
             )
             cur_nacionalidad = st.text_input("Nacionalidad:")
@@ -669,7 +686,7 @@ with tabs[5]:
                     st.session_state[sesion_pag_key] -= 1
                     st.rerun()
             with col_centro:
-                st.markdown(f"<div style='text-align: center; font-size: 1.2em;'>Página {idx_actual + 1} de {total_pags}</div>", unsafe_allow_html=True)
+                st.markdown(f"<div style='text-align: center; font-size: 1.2em; color: #f3c969;'>Página {idx_actual + 1} de {total_pags}</div>", unsafe_allow_html=True)
             with col_der:
                 if st.button("Página Siguiente ➡️") and idx_actual < total_pags - 1:
                     st.session_state[sesion_pag_key] += 1
@@ -687,7 +704,7 @@ with tabs[5]:
             st.markdown(f"#### Sustrato Literario: Serial O(1) #{num_o1}")
             st.markdown(
                 f"""
-                <div style='border: 1px solid #ddd; border-radius: 8px; padding: 30px; background-color: #f9f9f9; color: #111; font-size: 1.1em; line-height: 1.6; font-family: "Georgia", serif; min-height: 300px;'>
+                <div style='border: 1.5px solid #c89636; border-radius: 12px; padding: 30px; background-color: #f4ebd7; color: #1b1610; font-size: 1.1em; line-height: 1.65; font-family: "Georgia", serif; min-height: 300px; box-shadow: inset 0 0 24px rgba(130, 96, 36, 0.15);'>
                     {texto_sanitizado}
                 </div>
                 """, 
@@ -837,13 +854,13 @@ with tabs[6]:
             sel_lbl = st.selectbox("Seleccionar Ficha / Moneda Áurea:", options=list(opciones_aur.keys()))
             contrato_sel = opciones_aur[sel_lbl]
 
-            # Representación visual estática de ficha/moneda antes de abrir
+            # Representación visual estática de ficha/moneda antes de abrir (arena + dorado + turquesa)
             st.markdown(
                 f"""
-                <div style="border: 1px solid #00E5FF; border-radius: 12px; padding: 18px; background-color: #0E1117; color: #E0F7FA; margin-bottom: 16px;">
-                    <div style="font-size: 0.85em; color: #00E5FF; letter-spacing: 1px;">🪙 FICHA DE CONTRATO TEMPORAL ÁUREO • SERAPEUM</div>
-                    <div style="font-size: 1.25em; font-weight: bold; margin-top: 4px;">{json.loads(contrato_sel['datos_json']).get('Titulo', 'Obra 1001')}</div>
-                    <div style="font-size: 0.85em; opacity: 0.85; margin-top: 4px;">Token: <code>{contrato_sel['token']}</code></div>
+                <div style="border: 1.5px solid #e3b857; border-radius: 12px; padding: 18px; background: linear-gradient(135deg, #1b1610 0%, #0d2325 100%); color: #f5e6c4; margin-bottom: 16px;">
+                    <div style="font-size: 0.85em; color: #22c1b3; letter-spacing: 1px; font-weight: 700;">🪙 FICHA DE CONTRATO TEMPORAL ÁUREO • SERAPEUM</div>
+                    <div style="font-size: 1.25em; font-weight: bold; margin-top: 4px; color: #f5cf76;">{json.loads(contrato_sel['datos_json']).get('Titulo', 'Obra 1001')}</div>
+                    <div style="font-size: 0.85em; opacity: 0.9; margin-top: 4px; color: #d7c59d;">Token: <code>{contrato_sel['token']}</code></div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -870,10 +887,10 @@ with tabs[6]:
                     poema_render = "<br>".join(html.escape(v) for v in lectura_act["elementos_proyectados"])
                     st.markdown(
                         f"""
-                        <div style="border: 1px solid #333; border-radius: 10px; padding: 28px; background-color: #0A0A0C; color: #F5F5F5; font-family: 'Courier New', monospace; line-height: 2.0;">
+                        <div style="border: 1.5px solid #c89636; border-radius: 12px; padding: 28px; background-color: #18140f; color: #f3e6ca; font-family: 'JetBrains Mono', monospace; line-height: 2.0;">
                             {poema_render}
-                            <hr style="border-color: #222;">
-                            <div style="text-align: right; font-size: 0.85em; color: #00E5FF;">
+                            <hr style="border-color: #5e4921;">
+                            <div style="text-align: right; font-size: 0.85em; color: #22c1b3;">
                                 Instante de Lectura: {lectura_act['instante_lectura_gdl']}<br>
                                 Identificador de Permutación: <strong>{lectura_act['id_permutacion']}</strong><br>
                                 Timestamp Soberano: {lectura_act['timestamp_eli_lectura']}
@@ -964,10 +981,10 @@ with tabs[6]:
                         poema_rec_html = "<br>".join(html.escape(v) for v in versos_rec)
                         st.markdown(
                             f"""
-                            <div style="border: 1px solid #00E5FF; border-radius: 10px; padding: 28px; background-color: #0A0A0C; color: #F5F5F5; font-family: 'Courier New', monospace; line-height: 2.0;">
+                            <div style="border: 1.5px solid #e3b857; border-radius: 12px; padding: 28px; background-color: #18140f; color: #f3e6ca; font-family: 'JetBrains Mono', monospace; line-height: 2.0;">
                                 {poema_rec_html}
-                                <hr style="border-color: #222;">
-                                <div style="text-align: right; font-size: 0.85em; color: #00E5FF;">
+                                <hr style="border-color: #5e4921;">
+                                <div style="text-align: right; font-size: 0.85em; color: #22c1b3;">
                                     Disposición Reconstruida • Identificador #{id_perm_buscar.strip()}
                                 </div>
                             </div>

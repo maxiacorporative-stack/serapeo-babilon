@@ -1,0 +1,8 @@
+streamlit
+pandas
+numpy
+qrcode
+pillow
+cryptography
+pyzbar
+opencv-python-headless

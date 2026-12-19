@@ -18,7 +18,7 @@ from monkey_backend_v3_2_3 import MonkeyBackendV3_2, Beatclock, TimeContractAure
 # --- NÚCLEO ESTRUCTURAL Y CONFIGURACIÓN ---
 st.set_page_config(page_title="BABILON // Biblioteca Digital Tokenizada", layout="wide")
 
-# --- ESTILO SERAPHIX // BABYLON — ARENA MODERNO (SERAPEUM ARCHIVE) ---
+# --- ESTILO SERAPHIX // BABYLON — ARENA MODERNO CON ALTO CONTRASTE ---
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
@@ -126,9 +126,44 @@ input, textarea, [data-baseweb="select"] > div, [data-baseweb="input"] > div {
     font-weight: 500;
 }
 
+input::placeholder, textarea::placeholder {
+    color: #9e8a66 !important;
+    opacity: 0.9 !important;
+}
+
 input:focus, textarea:focus {
     border-color: #e3b857 !important;
     box-shadow: 0 0 0 1px rgba(227, 184, 87, 0.35) !important;
+}
+
+/* Menús desplegables, popovers y calendarios en oscuro para evitar texto claro sobre blanco */
+[data-baseweb="popover"],
+[data-baseweb="popover"] > div,
+[data-baseweb="menu"],
+[role="listbox"],
+[data-baseweb="calendar"],
+[data-baseweb="calendar"] * {
+    background-color: #191510 !important;
+    color: #f3e6ca !important;
+    border-color: #5e4921 !important;
+}
+
+[role="option"],
+[data-baseweb="menu"] li {
+    background-color: #191510 !important;
+    color: #f3e6ca !important;
+}
+
+[role="option"]:hover,
+[role="option"][aria-selected="true"],
+[data-baseweb="menu"] li:hover {
+    background-color: #2c2316 !important;
+    color: #f6d584 !important;
+}
+
+[data-baseweb="calendar"] [aria-selected="true"] {
+    background-color: #e3b857 !important;
+    color: #17120b !important;
 }
 
 /* Botones principales dorados tipo Serapeum moderno */
@@ -163,7 +198,9 @@ button:hover *, .stButton > button:hover *, .stDownloadButton > button:hover *, 
 }
 
 /* Alertas con contraste turquesa-arena */
-[data-testid="stAlert"] {
+[data-testid="stAlert"],
+[data-testid="stNotification"],
+div[data-baseweb="notification"] {
     background-color: #0c2426 !important;
     color: #c8f7f2 !important;
     border-radius: 10px !important;
@@ -171,8 +208,18 @@ button:hover *, .stButton > button:hover *, .stDownloadButton > button:hover *, 
     border-left: 4px solid #22c1b3 !important;
 }
 
-[data-testid="stAlert"] * {
+[data-testid="stAlert"] *,
+[data-testid="stNotification"] *,
+div[data-baseweb="notification"] * {
     color: #c8f7f2 !important;
+}
+
+/* Tarjeta de lectura tipo papiro (fondo claro => texto oscuro garantizado) */
+.babilon-paper,
+.babilon-paper * {
+    background-color: #f4ebd7 !important;
+    color: #1b1610 !important;
+    font-family: "Georgia", serif !important;
 }
 
 code, pre, [data-testid="stCodeBlock"] {
@@ -704,7 +751,7 @@ with tabs[5]:
             st.markdown(f"#### Sustrato Literario: Serial O(1) #{num_o1}")
             st.markdown(
                 f"""
-                <div style='border: 1.5px solid #c89636; border-radius: 12px; padding: 30px; background-color: #f4ebd7; color: #1b1610; font-size: 1.1em; line-height: 1.65; font-family: "Georgia", serif; min-height: 300px; box-shadow: inset 0 0 24px rgba(130, 96, 36, 0.15);'>
+                <div class='babilon-paper' style='border: 1.5px solid #c89636; border-radius: 12px; padding: 30px; background-color: #f4ebd7; color: #1b1610; font-size: 1.1em; line-height: 1.65; font-family: "Georgia", serif; min-height: 300px; box-shadow: inset 0 0 24px rgba(130, 96, 36, 0.15);'>
                     {texto_sanitizado}
                 </div>
                 """, 

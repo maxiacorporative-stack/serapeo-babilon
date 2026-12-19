@@ -16,7 +16,7 @@ from pyzbar.pyzbar import decode
 from monkey_backend_v3_2_3 import MonkeyBackendV3_2, Beatclock, TimeContractAureo
 
 # --- NÚCLEO ESTRUCTURAL Y CONFIGURACIÓN ---
-st.set_page_config(page_title="BABILON // Biblioteca Digital Tokenizada", layout="wide")
+st.set_page_config(page_title="SERAPHIX-BEATCLOCK", page_icon="🏛️", layout="wide")
 
 # --- ESTILO ESPARTANO FOSFORESCENTE • SQUIRCLES + TIPOGRAFÍA DUNE (BABILONCONCEPTOV1) ---
 st.markdown("""
@@ -324,7 +324,7 @@ with tabs[0]:
         with c2:
             cur_fecha_nac = st.date_input(
                 "Fecha de Nacimiento:",
-                min_value=date(1927, 1, 1),
+                min_value=date(1970, 1, 1),
                 max_value=date.today()
             )
             cur_nacionalidad = st.text_input("Nacionalidad:")
